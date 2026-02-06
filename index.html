@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Детский остров Эпштейна</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f5f7fa; padding: 20px; }
+    #container { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+    .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .cat-img { width: 100%; height: 200px; object-fit: cover; display: block; background: #e9ecef; }
+    .info { padding: 15px; }
+    .header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .name { font-weight: bold; font-size: 1.3em; color: #2c3e50; }
+    .age { background: #e3f2fd; color: #1976d2; padding: 2px 8px; border-radius: 10px; }
+    .rating { color: #ffc107; margin: 5px 0; }
+    .desc { font-size: 0.9em; color: #555; line-height: 1.4; }
+    .fav { background: #ffecb3; color: #5d4037; padding: 3px 8px; border-radius: 10px; font-size: 0.85em; display: inline-block; margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div id="container"></div>
+
+  <script>
+    const cats = [
+        {
+            "name": "Кукиштейн",
+            "img_link": "https://play-lh.googleusercontent.com/proxy/wYAmFTDHCc4ZjgWuT0C3yM7PergHEbFq9QlogCbRmSbFR24Ne_8TU_X7uyyxaAUGqgi_Zw7DxgaGnyeOMmcmZ1XT18xN8fGkyKKrP-nXeVuY-Q2QoPEh=s1920-w1920-h1080  ",
+            "age": 66,
+            "rate": 5,
+            "favourite": false,
+            "description": "Пепе шнейне ватафа фа.",
+            "id": 1
+        },
+        {
+            "name": "Эпштейн — негодяй",
+            "img_link": "https://www.pravilamag.ru/upload/img_cache/a80/a80e4de0b8e8ac7b2073521542051c72_cropped_666x819.jpg ",
+            "age": 66,
+            "rate": 5,
+            "favourite": false,
+            "description": "Эпштейн — подлый тип, у него диагностировали острую форму PDF fily. Эпштейн скользкий, избегает прямых взглядов. Болезнь хроническая и специального ухода не нужно, кроме внимания Интерпола.",
+            "id": 2
+        },
+        {
+            "name": "Эпштейн и Энштейн",
+            "img_link": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-qoJnALUKYDhJYxZIhj1UZwLJ9Qvzf-VXFg&s ",
+            "age": 666,
+            "rate": 5,
+            "favourite": true,
+            "description": "Эпштейн и Энштейн — внешне похожи, но один гений, а второй нет. Болезнь не лечится.",
+            "id": 3
+        },
+        {
+            "name": "Жирни Эпштейн",
+            "img_link": "https://www.meme-arsenal.com/memes/75ce58fb1be015891d25ef526263362c.jpg  ",
+            "age": 66,
+            "rate": 5,
+            "favourite": false,
+            "description": "Жирни Эпштейн — Жирни очень круглый.",
+            "id": 4
+        },
+        {
+            "name": "Эпштейн Сникерс",
+            "img_link": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnrE6ssJ8ubDtuHmLdsX3nIbVMtJH5sNZl3A&s  ",
+            "age": 66,
+            "rate": 5,
+            "favourite": false,
+            "description": "Эпштейн Сникерс — батончик-гибрид,  ты не ты когда голоден.",
+            "id": 5
+        },
+    ];
+
+    // Исправляем пробелы в ссылках изображений
+    cats.forEach(cat => cat.img_link = cat.img_link.trim());
+
+    const container = document.getElementById('container');
+    cats.forEach(cat => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${cat.img_link}" alt="${cat.name}" class="cat-img" onerror="this.style.display='none'">
+        <div class="info">
+          <div class="header">
+            <div class="name">${cat.name}</div>
+            <div class="age">${cat.age} г.</div>
+          </div>
+          <div class="rating">${'⭐'.repeat(cat.rate)}</div>
+          <div class="desc">${cat.description}</div>
+          ${cat.favourite ? '<div class="fav">❤️ В избранном</div>' : ''}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
